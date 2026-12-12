@@ -1,6 +1,7 @@
 # skill.issue
 
 **It's not bad luck. It's a pattern.**
+2. Cross-Contest Performance and Mistake Forensics System Problem Statement Develop an intelligent analytical platform that investigates a competitive programmer's historical submissions and completed contest records to identify the underlying reasons behind inconsistent performance and recurring problem-solving failures. Traditional competitive programming platforms report verdicts, ratings and rankings but provide limited insight into the reasoning and implementation patterns responsible for a programmer's performance. The proposed system must combine submission-level analysis with contest-level behavioural analytics to uncover recurring mistakes, identify their relationships with specific concepts, and understand how factors such as problem difficulty, solve order and time pressure influence performance. Rather than treating every wrong submission as an isolated failureammers understand and eliminate their recurring weaknesses., the system must construct a historical mistake profile that explains repeated errors, measures their impact and generates targeted improvement objectives. The central challenge is to transform fragmented submission and contest records into an evidence-backed diagnostic system that helps progr 
 Everyone says it's a skill issue. skill.issue tells you *which* skill is the issue.
 
 Competitive programming platforms tell you a verdict, a rating and a rank. They don't tell you that the last three
