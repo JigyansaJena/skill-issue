@@ -1,0 +1,4 @@
+[
+  {"role": "counterexample", "input": "100000 100000\n", "note": "maximum operands from the constraints"},
+  {"role": "regression", "input": "2 3\n", "note": "small values"}
+]

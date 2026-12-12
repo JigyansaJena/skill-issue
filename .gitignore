@@ -1,0 +1,36 @@
+# secrets & env
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# databases (may hold user data / private source)
+*.db
+*.sqlite
+*.sqlite3
+backend/uploads/
+
+# python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# node / build
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# runner scratch
+runner/tmp/
+si-*/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

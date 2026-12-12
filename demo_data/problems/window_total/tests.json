@@ -1,0 +1,5 @@
+[
+  {"role": "counterexample", "input": "3\n1 2 3\n", "note": "smallest case where the last element matters"},
+  {"role": "regression", "input": "1\n5\n", "note": "single element"},
+  {"role": "regression", "input": "4\n-1 -2 -3 -4\n", "note": "negatives"}
+]

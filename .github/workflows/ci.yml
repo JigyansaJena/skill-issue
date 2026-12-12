@@ -1,0 +1,49 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12", cache: pip, cache-dependency-path: backend/requirements.txt }
+      - run: pip install -r backend/requirements.txt
+      - name: backend tests
+        run: python -m pytest -q backend/tests
+      - name: runner validation tests (Docker-dependent tests skip with a reason)
+        run: python -m pytest -q -rs runner/tests
+      - name: demo data is deterministic
+        run: |
+          python scripts/generate_demo.py
+          git diff --exit-code demo_data/demo_profile.json
+      - name: secret scan
+        run: python scripts/secret_scan.py
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+        env: { PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1" }
+      - run: npm run typecheck
+      - run: npm run build
+
+  runner-docker:
+    # Optional and separate: builds the pinned runner image and runs the isolated-execution tests.
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[runner]')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest
+      - run: docker build -t skill-issue-runner:local runner/
+      - run: python -m pytest -q -rs runner/tests

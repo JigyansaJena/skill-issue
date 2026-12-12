@@ -1,0 +1,56 @@
+{
+  "schema": "skill-issue-receipt/v1",
+  "submission_id": "demo-1024",
+  "problem_key": "9003:C",
+  "claim": {
+    "category": "boundary",
+    "subtype": "inclusive_range",
+    "line": 16
+  },
+  "source_sha256": "f9f9fd68872fee2fc8a96da042b8f089a8871e6b26762f3b3c8b7c3ac97b862d",
+  "comparison": "whitespace",
+  "reference": "independent trusted reference solution executed in the same runner (reference.cpp)",
+  "fix_description": "line 16: pre[r] - pre[l]  ->  pre[r] - pre[l - 1]",
+  "tests": [
+    {
+      "role": "counterexample",
+      "note": "inclusive range must count a[l]",
+      "input": "3 1\n5 6 7\n1 3\n",
+      "expected": "18\n",
+      "actual": "13\n",
+      "exit_code": 0,
+      "time_ms": 3,
+      "status": "reproduced",
+      "fixed_actual": "18\n",
+      "fixed_matches": true
+    },
+    {
+      "role": "regression",
+      "note": "single-cell and full ranges",
+      "input": "4 2\n1 1 1 1\n2 2\n1 4\n",
+      "expected": "1\n4\n",
+      "actual": "0\n3\n",
+      "exit_code": 0,
+      "time_ms": 3,
+      "status": "failed",
+      "fixed_actual": "1\n4\n",
+      "fixed_matches": true
+    }
+  ],
+  "sanitizer": null,
+  "fix_compiled": true,
+  "executed": true,
+  "runner": {
+    "version": "runner-1.0",
+    "image": "skill-issue-runner:local",
+    "network": "none",
+    "user": "65534:65534",
+    "limits": {
+      "time_s": 2,
+      "memory": "512m",
+      "pids": 64,
+      "tmpfs": "64m"
+    },
+    "executed_at": "2026-12-12T09:45:28+00:00"
+  }
+}

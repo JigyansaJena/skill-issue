@@ -1,0 +1,61 @@
+{
+  "schema": "skill-issue-receipt/v1",
+  "submission_id": "demo-1101",
+  "problem_key": "8801:A",
+  "claim": {
+    "category": "integer_overflow",
+    "subtype": "multiplication_before_widening",
+    "line": 7
+  },
+  "source_sha256": "966c634f06195f9d139081c4a8656983e6349d9fcb5bd5fda5e790a3fe4b699a",
+  "comparison": "whitespace",
+  "reference": "independent trusted reference solution executed in the same runner (reference.cpp)",
+  "fix_description": "line 7: a * b  ->  1LL * a * b (widen before multiplying)",
+  "tests": [
+    {
+      "role": "counterexample",
+      "note": "maximum operands from the constraints",
+      "input": "100000 100000\n",
+      "expected": "10000000000\n",
+      "actual": "1410065408\n",
+      "exit_code": 0,
+      "time_ms": 3,
+      "status": "reproduced",
+      "fixed_actual": "10000000000\n",
+      "fixed_matches": true
+    },
+    {
+      "role": "regression",
+      "note": "small values",
+      "input": "2 3\n",
+      "expected": "6\n",
+      "actual": "6\n",
+      "exit_code": 0,
+      "time_ms": 3,
+      "status": "passed",
+      "fixed_actual": "6\n",
+      "fixed_matches": true
+    }
+  ],
+  "sanitizer": {
+    "build": "g++ -O0 -g -fsanitize=undefined -fno-sanitize-recover=undefined",
+    "finding": true,
+    "report": "/job/main.cpp:7:24: runtime error: signed integer overflow: 100000 * 100000 cannot be represented in type 'int'\n",
+    "exit_code": 1
+  },
+  "fix_compiled": true,
+  "executed": true,
+  "runner": {
+    "version": "runner-1.0",
+    "image": "skill-issue-runner:local",
+    "network": "none",
+    "user": "65534:65534",
+    "limits": {
+      "time_s": 2,
+      "memory": "512m",
+      "pids": 64,
+      "tmpfs": "64m"
+    },
+    "executed_at": "2026-12-12T09:45:31+00:00"
+  }
+}

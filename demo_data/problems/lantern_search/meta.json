@@ -1,0 +1,3 @@
+{"submission_id": "demo-1013", "problem_key": "9002:C", "comparison": "whitespace", "std": "c++17",
+ "claim": {"category": "boundary", "subtype": "binary_search_bound", "line": 10},
+ "fix_description": "line 10: hi = n - 1  ->  hi = n (half-open search range)"}

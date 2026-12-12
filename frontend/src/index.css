@@ -1,0 +1,50 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink: #0d0e10;
+  --color-panel: #15171b;
+  --color-raised: #1c1f24;
+  --color-line: #272a31;
+  --color-line-strong: #363a43;
+  --color-fg: #eceef0;
+  --color-dim: #a3a8b1;
+  --color-mute: #8a909a;
+  --color-lime: #c6f432;
+  --color-lime-dim: #8fb21f;
+  --color-coral: #ff6b5a;
+  --color-amber: #f5b54a;
+  --color-sky: #7cc4ff;
+
+  --font-display: "Space Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+html { background: var(--color-ink); color-scheme: dark; }
+p, li, dd, h1, h2, h3 { text-wrap: pretty; }
+body { font-family: var(--font-sans); color: var(--color-fg); -webkit-font-smoothing: antialiased; }
+
+:focus-visible { outline: 2px solid var(--color-lime); outline-offset: 2px; border-radius: 4px; }
+
+::selection { background: color-mix(in oklab, var(--color-lime) 35%, transparent); color: var(--color-fg); }
+
+/* Press feedback (Emil Kowalski): fast ease-out, transform only, hover gated to fine pointers. */
+.btn { transition: transform 140ms var(--ease-out-strong), background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+.btn:active { transform: scale(0.97); }
+@media (hover: hover) and (pointer: fine) {
+  .lift { transition: transform 180ms var(--ease-out-strong), border-color 160ms ease; }
+  .lift:hover { transform: translateY(-2px); }
+}
+
+.code-line { white-space: pre; tab-size: 4; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .lift { transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+  .btn:active, .lift:hover { transform: none; }
+}
+
+/* Recharts: readable axis text on dark */
+.recharts-cartesian-axis-tick-value { fill: var(--color-mute); font-family: var(--font-mono); font-size: 11px; }
+.recharts-tooltip-wrapper { outline: none; }

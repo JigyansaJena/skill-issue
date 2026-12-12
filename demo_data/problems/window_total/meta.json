@@ -1,0 +1,3 @@
+{"submission_id": "demo-1003", "problem_key": "9001:B", "comparison": "whitespace", "std": "c++17",
+ "claim": {"category": "boundary", "subtype": "exclusive_upper_bound", "line": 10},
+ "fix_description": "line 10: i < n - 1  ->  i < n (one-line change)"}

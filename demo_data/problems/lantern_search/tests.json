@@ -1,0 +1,5 @@
+[
+  {"role": "counterexample", "input": "3 10\n1 2 3\n", "note": "x larger than every element: answer is n"},
+  {"role": "regression", "input": "5 3\n1 2 3 4 5\n", "note": "x inside the array"},
+  {"role": "regression", "input": "3 0\n1 2 3\n", "note": "x smaller than every element"}
+]

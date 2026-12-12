@@ -1,0 +1,68 @@
+{
+  "schema": "skill-issue-receipt/v1",
+  "submission_id": "demo-1013",
+  "problem_key": "9002:C",
+  "claim": {
+    "category": "boundary",
+    "subtype": "binary_search_bound",
+    "line": 10
+  },
+  "source_sha256": "524b002d79179cc52407ad63b534fde43763e3c5f655ae45658a390a6576fb65",
+  "comparison": "whitespace",
+  "reference": "independent trusted reference solution executed in the same runner (reference.cpp)",
+  "fix_description": "line 10: hi = n - 1  ->  hi = n (half-open search range)",
+  "tests": [
+    {
+      "role": "counterexample",
+      "note": "x larger than every element: answer is n",
+      "input": "3 10\n1 2 3\n",
+      "expected": "3\n",
+      "actual": "2\n",
+      "exit_code": 0,
+      "time_ms": 3,
+      "status": "reproduced",
+      "fixed_actual": "3\n",
+      "fixed_matches": true
+    },
+    {
+      "role": "regression",
+      "note": "x inside the array",
+      "input": "5 3\n1 2 3 4 5\n",
+      "expected": "2\n",
+      "actual": "2\n",
+      "exit_code": 0,
+      "time_ms": 3,
+      "status": "passed",
+      "fixed_actual": "2\n",
+      "fixed_matches": true
+    },
+    {
+      "role": "regression",
+      "note": "x smaller than every element",
+      "input": "3 0\n1 2 3\n",
+      "expected": "0\n",
+      "actual": "0\n",
+      "exit_code": 0,
+      "time_ms": 3,
+      "status": "passed",
+      "fixed_actual": "0\n",
+      "fixed_matches": true
+    }
+  ],
+  "sanitizer": null,
+  "fix_compiled": true,
+  "executed": true,
+  "runner": {
+    "version": "runner-1.0",
+    "image": "skill-issue-runner:local",
+    "network": "none",
+    "user": "65534:65534",
+    "limits": {
+      "time_s": 2,
+      "memory": "512m",
+      "pids": 64,
+      "tmpfs": "64m"
+    },
+    "executed_at": "2026-12-12T09:45:25+00:00"
+  }
+}

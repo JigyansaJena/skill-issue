@@ -1,0 +1,68 @@
+{
+  "schema": "skill-issue-receipt/v1",
+  "submission_id": "demo-1003",
+  "problem_key": "9001:B",
+  "claim": {
+    "category": "boundary",
+    "subtype": "exclusive_upper_bound",
+    "line": 10
+  },
+  "source_sha256": "eeaf017b965e19a1f53228e3dee58951a277bf8a2c22cb96b4843b71c040f112",
+  "comparison": "whitespace",
+  "reference": "independent trusted reference solution executed in the same runner (reference.cpp)",
+  "fix_description": "line 10: i < n - 1  ->  i < n (one-line change)",
+  "tests": [
+    {
+      "role": "counterexample",
+      "note": "smallest case where the last element matters",
+      "input": "3\n1 2 3\n",
+      "expected": "6\n",
+      "actual": "3\n",
+      "exit_code": 0,
+      "time_ms": 3,
+      "status": "reproduced",
+      "fixed_actual": "6\n",
+      "fixed_matches": true
+    },
+    {
+      "role": "regression",
+      "note": "single element",
+      "input": "1\n5\n",
+      "expected": "5\n",
+      "actual": "0\n",
+      "exit_code": 0,
+      "time_ms": 3,
+      "status": "failed",
+      "fixed_actual": "5\n",
+      "fixed_matches": true
+    },
+    {
+      "role": "regression",
+      "note": "negatives",
+      "input": "4\n-1 -2 -3 -4\n",
+      "expected": "-10\n",
+      "actual": "-6\n",
+      "exit_code": 0,
+      "time_ms": 3,
+      "status": "failed",
+      "fixed_actual": "-10\n",
+      "fixed_matches": true
+    }
+  ],
+  "sanitizer": null,
+  "fix_compiled": true,
+  "executed": true,
+  "runner": {
+    "version": "runner-1.0",
+    "image": "skill-issue-runner:local",
+    "network": "none",
+    "user": "65534:65534",
+    "limits": {
+      "time_s": 2,
+      "memory": "512m",
+      "pids": 64,
+      "tmpfs": "64m"
+    },
+    "executed_at": "2026-12-12T09:45:23+00:00"
+  }
+}
