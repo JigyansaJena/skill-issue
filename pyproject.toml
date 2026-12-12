@@ -1,0 +1,18 @@
+[project]
+name = "skill-issue"
+version = "1.0.0"
+description = "Evidence-backed competitive programming diagnostics"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi==0.115.14",
+    "starlette==0.46.2",
+    "uvicorn[standard]==0.32.1",
+    "pydantic==2.14.4",
+    "SQLAlchemy==2.0.59",
+    "httpx==0.27.2",
+    "python-multipart==0.0.34",
+]
+
+# Vercel: where the FastAPI app lives (used by the API project with Root Directory ./).
+[tool.vercel]
+entrypoint = "backend.app.main:app"

@@ -17,6 +17,11 @@ async function req<T>(path: string, init?: RequestInit): Promise<T> {
   if (!res.ok) {
     let body: { error?: string; detail?: string | null } = {};
     try { body = await res.json(); } catch { /* non-JSON error */ }
+    if (!body.error && res.status >= 500) {
+      // Our API always returns {error}; a bare 5xx means a proxy couldn't reach it (e.g. backend not started).
+      throw new ApiError(res.status, "backend_unreachable",
+        "The skill.issue backend isn't responding. Start it on port 8000 (see README → Quick start), then retry.");
+    }
     throw new ApiError(res.status, body.error ?? `http_${res.status}`, body.detail ?? null);
   }
   const ct = res.headers.get("content-type") ?? "";

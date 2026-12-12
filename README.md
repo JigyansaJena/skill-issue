@@ -107,6 +107,10 @@ Open <http://localhost:5173> and click **Try demo (synthetic)**. API docs: <http
 
 The demo works **without internet, API keys or Docker**.
 
+## Deploy
+
+Public demo on Vercel (API + web as two projects, `PUBLIC_MODE=true`): [docs/DEPLOY_VERCEL.md](docs/DEPLOY_VERCEL.md).
+
 ## Demo walkthrough
 
 90-second judge script: [docs/DEMO.md](docs/DEMO.md). Short version: **Try demo → #1 boundary (recurring) → click

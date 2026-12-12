@@ -33,6 +33,7 @@ class Settings:
     database_url: str = ""
     cors_origins: list[str] = field(default_factory=list)
     public_mode: bool = False
+    auto_seed_demo: bool = False
     codeforces_api_base: str = "https://codeforces.com/api"
     cf_min_interval_s: float = 2.0
     cf_timeout_s: float = 15.0
@@ -59,6 +60,7 @@ def load_settings() -> Settings:
         cors_origins=[o.strip() for o in os.environ.get(
             "CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()],
         public_mode=_bool("PUBLIC_MODE", False),
+        auto_seed_demo=_bool("AUTO_SEED_DEMO", False),
         codeforces_api_base=os.environ.get("CODEFORCES_API_BASE", "https://codeforces.com/api"),
         cf_min_interval_s=float(os.environ.get("CF_MIN_INTERVAL_S", "2.0")),
         max_submissions=min(int(os.environ.get("IMPORT_MAX_SUBMISSIONS", "200")), 1000),
